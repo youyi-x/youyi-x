@@ -4,7 +4,7 @@ I work on AArch64 systems, virtual graphics, and Linux userspace compatibility.
 
 ## Upstream Contributions
 
-10 merged upstream pull requests across openKylin x-kernel and DuxShell, with additional contributions submitted to QEMU and performance investigations in Mesa.
+10 merged upstream pull requests across openKylin x-kernel and DuxShell, with additional patches submitted to QEMU and a merge request submitted to Mesa.
 
 - **openKylin x-kernel — 9 merged PRs.**
   - Implemented Linux-compatible DRM/KMS interfaces for legacy modesetting and cursor control, property updates, and GEM handle and framebuffer lifetime. [Legacy KMS](https://gitee.com/openkylin/x-kernel/commit/1614cdf29e70eba6d341251be8508de6a826d999) · [Property updates](https://gitee.com/openkylin/x-kernel/commit/8fd7a457e972f5b91300a23b8706d3ee3c34c398) · [GEM and framebuffer lifetime](https://gitee.com/openkylin/x-kernel/commit/731fe7cc7fd1c0eeeea2c623443840d92c540fef)
@@ -16,7 +16,7 @@ I work on AArch64 systems, virtual graphics, and Linux userspace compatibility.
 
 ## Performance Investigations
 
-- **Mesa VirGL resource-cache expiry.** In a Debian 13 AArch64 QEMU/TCG guest, a trace attributed 472.324 ms of a 478.05 ms `glBufferData()` call to synchronous release of 480 expired mapped resources. An experimental worker reduced allocation time and shifted a comparable stall to context teardown. [Mesa issue #17165](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/17165) · [Mesa resource cache](https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-26.3.1/src/gallium/winsys/virgl/common/virgl_resource_cache.c)
+- **Mesa VirGL resource-cache expiry · MR submitted.** In a Debian 13 AArch64 QEMU/TCG guest, a trace attributed 472.324 ms of a 478.05 ms `glBufferData()` call to synchronous release of 480 expired mapped resources. The submitted patch batches adjacent `munmap()` calls during expired-buffer eviction. In the 480-buffer reproducer on ARM64 QEMU/TCG, median `glBufferData()` latency fell from 522.98 to 416.27 ms across 16 trials per setting. [Mesa MR !47312](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47312) · [Mesa issue #17165](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/17165) · [Mesa resource cache](https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-26.3.1/src/gallium/winsys/virgl/common/virgl_resource_cache.c)
 
 ## Projects
 
