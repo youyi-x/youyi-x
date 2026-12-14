@@ -4,7 +4,7 @@ I work on AArch64 systems, virtual graphics, and Linux userspace compatibility.
 
 ## Upstream Contributions
 
-10 merged upstream pull requests across openKylin x-kernel and DuxShell, with additional patches submitted to QEMU and a merge request submitted to Mesa.
+10 merged upstream pull requests across openKylin x-kernel and DuxShell, plus a reviewed patch series for QEMU and merge requests for Mesa and KDE Rocs.
 
 - **openKylin x-kernel — 9 merged PRs.**
   - Implemented Linux-compatible DRM/KMS interfaces for legacy modesetting and cursor control, property updates, and GEM handle and framebuffer lifetime. [Legacy KMS](https://gitee.com/openkylin/x-kernel/commit/1614cdf29e70eba6d341251be8508de6a826d999) · [Property updates](https://gitee.com/openkylin/x-kernel/commit/8fd7a457e972f5b91300a23b8706d3ee3c34c398) · [GEM and framebuffer lifetime](https://gitee.com/openkylin/x-kernel/commit/731fe7cc7fd1c0eeeea2c623443840d92c540fef)
@@ -15,6 +15,10 @@ I work on AArch64 systems, virtual graphics, and Linux userspace compatibility.
 - **QEMU · v2 submitted and reviewed.** A two-patch series fixes stride handling, rectangle offsets, and pixel byte order in desktop GL framebuffer readback and adds OpenGL ES readback. Both patches received Marc-André Lureau’s `Reviewed-by`. In v2, GLES 2.0 readback restores the caller’s framebuffer binding, and the readback test explicitly covers GLES 3. Verified on Mesa with GLES 2.0, GLES 3.2, and desktop GL 4.5 Core. [v2 patch series](https://lore-kernel.gnuweeb.org/qemu-devel/20261209152135.1958-1-youyixbear%40gmail.com/T/) · [Review of the OpenGL ES patch](https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg02289.html) · [v1](https://lore-kernel.gnuweeb.org/qemu-devel/20261207113106.1929-1-youyixbear%40gmail.com/T/)
 
 ## Performance Investigations
+
+- **KDE Rocs · force-directed graph layouts.** I benchmarked two changes on a Ryzen 7 5700X under WSL2 using eight matched seeds per graph size.
+  - [Pairwise repulsion (!75, open)](https://invent.kde.org/education/rocs/-/merge_requests/75) reuses distances and reduces container access overhead in the repulsion loop. Median layout time on a 500-node cycle fell by 26.1%, from 518.95 to 383.57 ms.
+  - [Single-precision iterations (!76, draft)](https://invent.kde.org/education/rocs/-/merge_requests/76) reduced median layout time on a 1,000-node cycle by 10.1% relative to !75, from 2.933 to 2.637 s. Final coordinates changed. Both builds had zero node overlaps across 684 layouts each, but edge crossings increased on some graphs and decreased on others.
 
 - **Mesa VirGL resource-cache expiry · MR submitted.** In a Debian 13 AArch64 QEMU/TCG guest, a trace attributed 472.324 ms of a 478.05 ms `glBufferData()` call to synchronous release of 480 expired mapped resources. The submitted patch batches adjacent `munmap()` calls during expired-buffer eviction. In the 480-buffer reproducer on ARM64 QEMU/TCG, median `glBufferData()` latency fell from 522.98 to 416.27 ms across 16 trials per setting. [Mesa MR !47312](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47312) · [Mesa issue #17165](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/17165) · [Mesa resource cache](https://gitlab.freedesktop.org/mesa/mesa/-/blob/mesa-26.3.1/src/gallium/winsys/virgl/common/virgl_resource_cache.c)
 
